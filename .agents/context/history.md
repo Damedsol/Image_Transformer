@@ -6,6 +6,11 @@
 
 ## Change History
 
+- **2026-11-02: Docker base refresh to stable digests (scribe, reviewer ✅ re-paso 1)**
+  - `node:24-alpine` 50c8→4eef (= v24.22.2 Krypton LTS) + `nginx-unprivileged:stable-alpine` 4427→e2a8 (= 1.30.6) in both Dockerfiles; pnpm 11.15.0→11.28.10 (latest 11.x); pinned backend dev global `tsx@4.23.15` (was unpinned). Newest LTS overall is 26 (deferred major).
+  - QA: both prod images build exit 0; `nginx -t` OK as non-root; stack boot SPA 200 + proxied API 200. Lessons: standalone `nginx -t`/boot fails on compose-only upstream DNS (pre-existing; test on shared network); backend needs prod CORS env by design. Memory 192; reindexed (145 files).
+  - Commit: pending user `confirmo commit`.
+
 - **2026-11-02: Full SCA refresh to zero vulns + 2-day quarantine (scribe, reviewer ✅ re-paso 2)**
   - Triage: full 51 advisories (16 high, 2 critical) incl 1 prod CRITICAL (proxy-addr GHSA-jqcg-44mw-7w3h). Post: `pnpm audit` full **0** + `--prod` **0** (evidence `audit-post.json`).
   - Pins: express 5.3.0 (fixes proxy-addr natively), multer 2.5.0, sharp 0.35.5, zod 4.6.7, pino 10.4.0, rate-limit 8.7.2, tsx 4.23.15, vitest/mocker 4.1.12, vite 8.3.5; majors minimatch 11.0.1 + glob 14.0.2 (dual CJS/ESM verified, smoke OK). Deferred majors: dotenv 18, archiver 8, jsdom 30, vitest 5, TS 7.
