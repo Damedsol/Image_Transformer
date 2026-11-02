@@ -6,6 +6,13 @@
 
 ## Change History
 
+- **2026-11-02: Full SCA refresh to zero vulns + 2-day quarantine (scribe, reviewer ✅ re-paso 2)**
+  - Triage: full 51 advisories (16 high, 2 critical) incl 1 prod CRITICAL (proxy-addr GHSA-jqcg-44mw-7w3h). Post: `pnpm audit` full **0** + `--prod` **0** (evidence `audit-post.json`).
+  - Pins: express 5.3.0 (fixes proxy-addr natively), multer 2.5.0, sharp 0.35.5, zod 4.6.7, pino 10.4.0, rate-limit 8.7.2, tsx 4.23.15, vitest/mocker 4.1.12, vite 8.3.5; majors minimatch 11.0.1 + glob 14.0.2 (dual CJS/ESM verified, smoke OK). Deferred majors: dotenv 18, archiver 8, jsdom 30, vitest 5, TS 7.
+  - Policy: `minimumReleaseAge` 7200→2880 (docs: minutes, default 1440) + ADR-0007. Lesson: catalog-floor moves alone never re-resolve (lockfile keeps versions satisfying the recorded override specifier) — move the override floor too (vite `>=8.3.5`).
+  - QA: suite 22/161, type-check, build green; smoke `/api/convert` 200 → valid zip. Diff: 4 config files + lockfile. Memory 190/191; reindexed (141 files).
+  - Commits: pending user `confirmo commit` (2 atomic groups proposed).
+
 - **2026-09-21: Dev-tooling refresh within-major + zero-vuln audit (scribe)**
   - Branch `feature/update-dependencies` (from `develop`). `pnpm upgrade` bumped catalog floors: biome ^2.5.14, commitlint ^21.2.2, concurrently ^10.0.5, globals ^17.12.0, husky ^9.1.7, lint-staged ^16.4.0, oxlint ^1.83.0, typescript ^6.0.3, vite ^8.3.0; backend re-synced (biome 2.4.15->2.5.14, oxlint 1.67.0->1.83.0).
   - Fixed `pnpm up` catalog regression (`"vite": "^8.3.0"` inline -> `"catalog:"`, floor moved to catalog `^8.3.0`); re-synced via `pnpm install --no-frozen-lockfile` per ADR-0005. Final diff: `pnpm-workspace.yaml` + `pnpm-lock.yaml` only.
