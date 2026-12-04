@@ -6,8 +6,8 @@
 
 ## 🏗️ Architecture
 
-- **Frontend**: TypeScript (v6.0+) + Vite (v8.0+) + Native Web Components
-- **Backend**: Node.js (v24.0.0+) + Express (v5.2.1) + Sharp (v0.34.5)
+- **Frontend**: TypeScript (v6.0+) + Vite (v8.4+) + Native Web Components
+- **Backend**: Node.js (v24.0.0+) + Express (v5.3.0) + Sharp (v0.35.6)
 - **Quality Control**: Oxlint (lightning-fast linting) + Biome (unified formatter) + lint-filenames (strict file/directory naming check)
 - **Git Hook Automation**: Husky + lint-staged + commitlint
 - **Containers**: Docker + Docker Compose with individual environment-specific configurations

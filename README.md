@@ -1,11 +1,11 @@
 # ImageTransformer 🖼️
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Version](https://img.shields.io/badge/version-2.2.0-blue.svg)](https://github.com/Damedsol/Image_Transformer)
+[![Version](https://img.shields.io/badge/version-2.3.0-blue.svg)](https://github.com/Damedsol/Image_Transformer)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue?logo=typescript)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-8.0-646CFF?logo=vite)](https://vitejs.dev/)
-[![Sharp](https://img.shields.io/badge/Sharp-0.34.5-green?logo=sharp)](https://sharp.pixelplumbing.com/)
-[![Express](https://img.shields.io/badge/Express-5.2.1-black?logo=express)](https://expressjs.com/)
+[![Vite](https://img.shields.io/badge/Vite-8.4-646CFF?logo=vite)](https://vitejs.dev/)
+[![Sharp](https://img.shields.io/badge/Sharp-0.35.6-green?logo=sharp)](https://sharp.pixelplumbing.com/)
+[![Express](https://img.shields.io/badge/Express-5.3.0-black?logo=express)](https://expressjs.com/)
 
 A powerful web application for transforming and converting images between different formats. Built as a high-performance monorepo using **pnpm workspace**, with TypeScript and Vite for the frontend, and Express with Sharp for backend image processing. This application offers a modern, accessible interface for efficient image manipulation.
 
@@ -15,9 +15,9 @@ A powerful web application for transforming and converting images between differ
 
 | Component / Layer | Technology | Version | Description |
 | :--- | :--- | :--- | :--- |
-| **Backend Core** | Node.js (Express) | v5.2.1 | Lightweight server structure with robust routing and middleware. |
-| **Image Engine** | Sharp | v0.34.5 | High-performance Node.js image processing library. |
-| **Frontend Core** | TypeScript & Vite | v6.0 / v8.0 | Superfast frontend dev server and production builder with modern ES2022+ features. |
+| **Backend Core** | Node.js (Express) | v5.3.0 | Lightweight server structure with robust routing and middleware. |
+| **Image Engine** | Sharp | v0.35.6 | High-performance Node.js image processing library. |
+| **Frontend Core** | TypeScript & Vite | v6.0 / v8.4 | Superfast frontend dev server and production builder with modern ES2022+ features. |
 | **UI Components** | Vanilla Web Components | ES2022 | Modular, reusable UI components built without framework overhead. |
 | **Quality Control** | Oxlint & Biome | Latest | Lightning-fast linting and formatting replacing ESLint & Prettier. |
 | **File Structure** | lint-filenames | Latest | Validates directory and file naming structures. |

@@ -1,7 +1,7 @@
 {
 	"name": "imagetransformer",
 	"private": true,
-	"version": "2.2.0",
+	"version": "2.3.0",
 	"license": "CC-BY-4.0",
 	"type": "module",
 	"scripts": {
@@ -31,7 +31,7 @@
 		"@biomejs/biome": "catalog:",
 		"@commitlint/cli": "catalog:",
 		"@commitlint/config-conventional": "catalog:",
-		"@vitest/ui": "^4.1.11",
+		"@vitest/ui": "^4.1.12",
 		"concurrently": "catalog:",
 		"globals": "catalog:",
 		"husky": "catalog:",
@@ -40,7 +40,7 @@
 		"oxlint": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:",
-		"vitest": "^4.1.11"
+		"vitest": "^4.1.12"
 	},
 	"engines": {
 		"node": ">=24.0.0",

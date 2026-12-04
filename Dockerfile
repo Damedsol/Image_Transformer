@@ -1,4 +1,4 @@
-FROM node:24-alpine@sha256:50c8e8ca1d27439048670df5883f32d57cf81cff6233222c893fd0d9884cbd81 AS base
+FROM node:24-alpine@sha256:4eefa1bfce4197942661ef9148247d779ddf1bb0ee006d3294a467609de60724 AS base
 
 WORKDIR /app
 
@@ -6,7 +6,7 @@ WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 # Instalar pnpm
-RUN npm install -g pnpm@11.15.0
+RUN npm install -g pnpm@11.28.10
 
 # Etapa de desarrollo
 FROM base AS development
@@ -33,7 +33,7 @@ RUN pnpm run build
 # Etapa de producción con nginx para servir los estáticos
 # Unprivileged nginx: runs as the `nginx` user (no root). It cannot bind
 # ports < 1024, so the SPA is served on 8080 (see docker-compose.prod.yml).
-FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:442753882674b49ae2c1de83ed67896131c0777f56df5005e356e62bc3f7e7ce AS production
+FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:e2a8fca8aa356d66159aaf8a877a9c126773635adf210503eefaaeaffeed6ad7 AS production
 # Copiar los archivos estáticos compilados
 COPY --from=builder /app/dist /usr/share/nginx/html
 # Configuración para que las rutas SPA funcionen correctamente
