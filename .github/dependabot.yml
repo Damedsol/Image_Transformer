@@ -27,7 +27,7 @@
 #      exact pin moves (resolutionMode `lowest-direct` makes the floor win).
 #   3. A digest bump in a Dockerfile requires the ADR-0004 verification
 #      (build + `nginx -t` as non-root + boot test), not just a green CI.
-#   4. `minimumReleaseAge: 7200` (5 days) applies to local installs; Dependabot
+#   4. `minimumReleaseAge: 2880` (2 days) applies to local installs; Dependabot
 #      PRs may reference versions younger than that, so the lockfile they
 #      generate may need `pnpm install --no-frozen-lockfile` locally.
 #   5. `backend/src/__tests__/dependencyConfig.test.ts` guards this file: no

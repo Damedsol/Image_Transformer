@@ -17,16 +17,16 @@ This index provides a comprehensive map of all available technical documentation
 ## 🏗️ High-Level Architecture Overview
 
 ### 1. Frontend Workspace
-- **Language & Runtime:** TypeScript (v6.0+) with Vite (v8.0+) for superfast compilation and hot module replacement (HMR).
+- **Language & Runtime:** TypeScript (v6.0+) with Vite (v8.4+) for superfast compilation and hot module replacement (HMR).
 - **Core Design:** Reusable, standard-compliant vanilla **Web Components** built without framework dependencies or compile-time performance penalties.
 - **Styling Paradigm:** Flexbox layouts, HSL color palettes, standard CSS variables (custom properties), and fluid layout grids.
 - **Optimizations:** Advanced code-splitting and asset minification.
 
 ### 2. Backend Workspace
-- **Language & Runtime:** Node.js (v24.0.0+) with Express (v5.2.1) structured inside a strict pnpm workspace environment.
-- **Image Engine:** Native C++ **Sharp** (v0.34.5) library binding, allowing parallel high-speed compression, resizing, and format conversions.
-- **Data Validation:** Schema modeling and type inference using **Zod** (v4.3.6) to guarantee request-payload structural integrity.
-- **Logging Layer:** Zero-overhead structured logging using **Pino** (v10.3.1).
+- **Language & Runtime:** Node.js (v24.0.0+) with Express (v5.3.0) structured inside a strict pnpm workspace environment.
+- **Image Engine:** Native C++ **Sharp** (v0.35.6) library binding, allowing parallel high-speed compression, resizing, and format conversions.
+- **Data Validation:** Schema modeling and type inference using **Zod** (v4.6.7) to guarantee request-payload structural integrity.
+- **Logging Layer:** Zero-overhead structured logging using **Pino** (v10.4.0).
 
 ### 3. Quality Control (Tooling)
 - **Fast Linting:** **Oxlint** replaces legacy ESLint, carrying out static analysis in milliseconds.
