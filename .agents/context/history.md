@@ -6,15 +6,15 @@
 
 ## Change History
 
-- **2026-12-04: Docs cleanup sin pérdida (quick, pendiente commit)**
+- **2026-12-04: Docs cleanup sin pérdida (quick, ✅ `963f383`)**
   - Podados 21 ficheros de ciclos cerrados (`2026-11-02-*`, `2026-11-19-sca-*`) + 15 legacy en `.agents/docs/` (quedan `adr/` + `specs/` canónicos). Auditoría previa: ID-01/02/03 + lección undici en guards + ADR-0005 + consolidado; hardening/CSP/quota/magic-bytes en `specs/security-hardening.md`; releases en `specs/release-versioning.md`; port-fallback en tests + ADR-0006; SCA baseline en entrada 2026-11-19.
   - README + `docs/` actualizados a Express 5.3.0, Sharp 0.35.6, Vite 8.4, Zod 4.6.7, Pino 10.4.0.
 
-- **2026-12-04: OG share images wired + committed (quick, PASA manual)**
+- **2026-12-04: OG share images wired + committed (quick, ✅ `5c85b6f`)**
   - `public/og/` (avif+webp 1200x630, verificados con sharp) + 11 meta tags en `index.html` (og:* + twitter:* → `/og/og-imagetransformer.webp`). Sin dominio canónico en repo → ruta relativa; Vite copia `public/` a `dist/` (verificado en build). Commit `5c85b6f`.
   - Nota: primer `vite build` falló por cwd en `backend/` (`UNRESOLVED_ENTRY index.html`) — re-ejecutar siempre desde raíz.
 
-- **2026-12-04: Full dependency review — within-major + security floors (scribe ✅ 2 commits)**
+- **2026-12-04: Full dependency review — within-major + security floors (deep ✅ PASA, scribe 2 commits + microlote `7312457`)**
   - Lote A seguridad: overrides `glob >=14.0.2→>=14.0.6`, `minimatch 11.0.1→11.0.8` (cierra 1 high + 2 moderate vía `archiver`). Lock resuelve `glob@15.0.0` + `minimatch@11.0.8` (únicas). Lote B: `express-rate-limit 8.7.4→8.7.5`, `sharp 0.35.5→0.35.6` (+espejos), catalog `commitlint→21.3.0/concurrently→10.1.0/globals→17.15.0/oxlint→1.96.0/vite→8.4.1` (+override vite). `biome` queda en `2.5.14` (override exacto; 2.6.9 formatea md/yaml y rompía `format:check` en 49 ficheros — diferido).
   - Evidencia: `pnpm install --no-frozen-lockfile` exit 0; guard `dependencyConfig` 11/11; `pnpm audit` full **0** (473) + prod **0** (178); `type-check`/`lint`/`format:check` exit 0; `test` 22/161; `build` exit 0; smoke :3199 formats 200 + convert 200 → JSON+zipUrl. Servidor temporal apagado. Evidence JSONs reformateados con biome (datos intactos).
   - Ciclo anterior `2026-11-19-within-major-refresh` eliminado sin commit e integrado en `2026-12-04-dependency-update/scope.md`.
