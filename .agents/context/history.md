@@ -6,6 +6,11 @@
 
 ## Change History
 
+- **2026-12-04: Full dependency review — within-major + security floors (build OK, pendiente reviewer)**
+  - Lote A seguridad: overrides `glob >=14.0.2→>=14.0.6`, `minimatch 11.0.1→11.0.8` (cierra 1 high + 2 moderate vía `archiver`). Lock resuelve `glob@15.0.0` + `minimatch@11.0.8` (únicas). Lote B: `express-rate-limit 8.7.4→8.7.5`, `sharp 0.35.5→0.35.6` (+espejos), catalog `commitlint→21.3.0/concurrently→10.1.0/globals→17.15.0/oxlint→1.96.0/vite→8.4.1` (+override vite). `biome` queda en `2.5.14` (override exacto; 2.6.9 formatea md/yaml y rompía `format:check` en 49 ficheros — diferido).
+  - Evidencia: `pnpm install --no-frozen-lockfile` exit 0; guard `dependencyConfig` 11/11; `pnpm audit` full **0** (473) + prod **0** (178); `type-check`/`lint`/`format:check` exit 0; `test` 22/161; `build` exit 0; smoke :3199 formats 200 + convert 200 → JSON+zipUrl. Servidor temporal apagado. Evidence JSONs reformateados con biome (datos intactos).
+  - Ciclo anterior `2026-11-19-within-major-refresh` eliminado sin commit e integrado en `2026-12-04-dependency-update/scope.md`.
+
 - **2026-11-19: SCA triage baseline DAM-397 — BASELINE-CERO (scribe, reviewer ✅ PASA)**
   - Re-audit tras Fase 1 2026-11-02: `pnpm audit` full **0** (470 deps) + `--prod` **0** (180 deps) + OSV full-tree **0/470**. Evidencia: `.agents/cycles/2026-11-19-sca-triage-baseline/evidence/`.
   - Linear DAM-397 Todo→In Progress (UUID + stateId; el id corto no aplicaba) →Done tras PASA. Lección: transicionar por UUID + ID de estado y verificar con get.
