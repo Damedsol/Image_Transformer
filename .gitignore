@@ -33,3 +33,6 @@ backend/.env.*
 *.njsproj
 *.sln
 *.sw?
+
+# Deploy image bundles (docker save output, never commit)
+*.tar
