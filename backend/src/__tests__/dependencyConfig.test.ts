@@ -193,7 +193,12 @@ describe("ID-03 · exact manifest pin vs mirroring override floor", () => {
 		const mirrored = Object.keys(overrides)
 			.map(overrideName)
 			.filter((name) => name in exactPinsOf(read("backend/package.json")));
-		expect(mirrored.sort()).toEqual(["multer", "sharp", "zod"]);
+		expect(mirrored.sort()).toEqual([
+			"express-rate-limit",
+			"multer",
+			"sharp",
+			"zod",
+		]);
 	});
 });
 
