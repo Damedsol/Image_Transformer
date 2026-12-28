@@ -6,6 +6,12 @@
 
 ## Change History
 
+- **2026-12-28: DAM-465 implemented (deep, reviewer PASA, H3 pending)**
+  - Selected DAM-465 from Linear project `Image Transformer` by dependency chain + WIP=1 (already `In Progress`, blocks DAM-466; DAM-604/DAM-613 queued).
+  - Branch `feature/favicons-pwa-local-pipeline` created with `git flow feature start` from `develop`; Linear issue assigned + `In Progress` confirmed + start comment posted.
+  - Artifacts: `.agents/cycles/2026-12-28-favicons-pwa-local-pipeline/{scope,plan,review}.md`. Implemented `scripts/imagePipeline.js` (+ `.d.ts`), 12 Vitest tests, `docs/IMAGE_PIPELINE.md` + `docs/INDEX.md`. H2 amendment: 4 pre-existing version carriers aligned `2.3.0 → 2.3.1` (`README.md`, `docker-compose.prod.yml` ×2, `.agents/project_manifest.yaml`). Re-review **PASA**: type-check/lint/format:check/build/test all 0 (23/23 suites, 173/173 tests) + clean adversarial battery. Awaiting H3 before `Done`.
+  - Evidence: index-mcp stale (`2026-12-09`, `search_code` 0/0) → local `search_files`/`read_file` fallback; `sharp 0.35.6` has no `ico` output (PNG-in-ICO writer verified by `magick identify`); host toolchain `pnpm exec node -v` = v26.15.1, `pnpm 12.10.1`.
+
 - **2026-12-04: Docs cleanup sin pérdida (quick, ✅ `963f383`)**
   - Podados 21 ficheros de ciclos cerrados (`2026-11-02-*`, `2026-11-19-sca-*`) + 15 legacy en `.agents/docs/` (quedan `adr/` + `specs/` canónicos). Auditoría previa: ID-01/02/03 + lección undici en guards + ADR-0005 + consolidado; hardening/CSP/quota/magic-bytes en `specs/security-hardening.md`; releases en `specs/release-versioning.md`; port-fallback en tests + ADR-0006; SCA baseline en entrada 2026-11-19.
   - README + `docs/` actualizados a Express 5.3.0, Sharp 0.35.6, Vite 8.4, Zod 4.6.7, Pino 10.4.0.

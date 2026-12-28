@@ -11,6 +11,7 @@ This index provides a comprehensive map of all available technical documentation
 | **General Overview** | High-level system descriptions, tech stack details, and project features. | [docs/README.md](README.md) | ✅ Complete |
 | **Docker Orchestration** | Setup guidelines, deployment commands, environment configurations, and individual Compose files. | [docs/DOCKER.md](DOCKER.md) | ✅ Complete |
 | **Logging Subsystem** | Conditional logging logic, performance optimization strategy, and environment configuration. | [docs/LOGGING.md](LOGGING.md) | ✅ Complete |
+| **Local Image Pipeline** | CLI compat for favicons, PWA icons, optimization and format conversion. | [docs/IMAGE_PIPELINE.md](IMAGE_PIPELINE.md) | ✅ Complete |
 
 ---
 
