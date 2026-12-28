@@ -1,4 +1,4 @@
-FROM node:24-alpine@sha256:4eefa1bfce4197942661ef9148247d779ddf1bb0ee006d3294a467609de60724 AS base
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS base
 
 WORKDIR /app
 
@@ -13,7 +13,7 @@ COPY backend/package.json ./backend/
 FROM base AS development
 ENV NODE_ENV=development
 # Install tsx globally for development hot-reloading
-RUN npm install -g tsx@4.23.15
+RUN npm install -g tsx@4.23.16
 RUN pnpm install --ignore-scripts
 # Set working directory to the backend workspace package
 WORKDIR /app/backend

@@ -1,4 +1,4 @@
-FROM node:24-alpine@sha256:4eefa1bfce4197942661ef9148247d779ddf1bb0ee006d3294a467609de60724 AS base
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS base
 
 WORKDIR /app
 
@@ -33,7 +33,7 @@ RUN pnpm run build
 # Etapa de producción con nginx para servir los estáticos
 # Unprivileged nginx: runs as the `nginx` user (no root). It cannot bind
 # ports < 1024, so the SPA is served on 8080 (see docker-compose.prod.yml).
-FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:e2a8fca8aa356d66159aaf8a877a9c126773635adf210503eefaaeaffeed6ad7 AS production
+FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03 AS production
 # Copiar los archivos estáticos compilados
 COPY --from=builder /app/dist /usr/share/nginx/html
 # Configuración para que las rutas SPA funcionen correctamente

@@ -6,10 +6,15 @@
 
 ## Change History
 
-- **2026-12-28: DAM-465 implemented (deep, reviewer PASA, H3 pending)**
+- **2026-12-28: DAM-466 implemented (deep, PASA total, H3 pending)**
+  - Branch `feature/update-dependencies-and-security`; scope + plan in `.agents/cycles/2026-12-28-dependency-security-update/`. Fixed 4 advisories (prod `minimatch` via `archiver` + dev `es-toolkit`/`parse5`/`semver`) and within-major refresh (`express-rate-limit 8.7.6`, `globals 17.15.1`, `tsx 4.23.16`, `vite 8.4.6`, `oxlint 1.99.0`) moving pin + mirror override + floor together (ADR-0007); `dependencyConfig` guard updated for the new `express-rate-limit` mirror. Biome held at 2.5.14; 10 deferred majors evaluated and postponed.
+  - Evidence: `pnpm audit` 0/471 + `--prod` 0/178, OSV querybatch 0/471 (evidence JSONs in cycle), `type-check`/`lint`/`format:check`/`test` (23/23, 173/173)/`build` all 0, smoke :3199 formats 200 + convert 200 → valid ZIP.
+  - Lote B (aprobado): digests de `Dockerfile`/`backend/Dockerfile` actualizados a `node:24-alpine@sha256:deb5d667…` y `nginx-unprivileged:stable-alpine@sha256:f5116ed4…`; ADR-0004 verificado (build de ambas imágenes prod, `nginx -t` uid 101 en red compartida, boot SPA 200 + proxy `/api/formats` 200, `node`/`nginx` no-root). Reviewer PASA total; pendiente H3.
+
+- **2026-12-28: DAM-465 implemented (deep, PASA, merged into develop)**
   - Selected DAM-465 from Linear project `Image Transformer` by dependency chain + WIP=1 (already `In Progress`, blocks DAM-466; DAM-604/DAM-613 queued).
   - Branch `feature/favicons-pwa-local-pipeline` created with `git flow feature start` from `develop`; Linear issue assigned + `In Progress` confirmed + start comment posted.
-  - Artifacts: `.agents/cycles/2026-12-28-favicons-pwa-local-pipeline/{scope,plan,review}.md`. Implemented `scripts/imagePipeline.js` (+ `.d.ts`), 12 Vitest tests, `docs/IMAGE_PIPELINE.md` + `docs/INDEX.md`. H2 amendment: 4 pre-existing version carriers aligned `2.3.0 → 2.3.1` (`README.md`, `docker-compose.prod.yml` ×2, `.agents/project_manifest.yaml`). Re-review **PASA**: type-check/lint/format:check/build/test all 0 (23/23 suites, 173/173 tests) + clean adversarial battery. Awaiting H3 before `Done`.
+  - Artifacts: `.agents/cycles/2026-12-28-favicons-pwa-local-pipeline/{scope,plan,review}.md`. Implemented `scripts/imagePipeline.js` (+ `.d.ts`), 12 Vitest tests, `docs/IMAGE_PIPELINE.md` + `docs/INDEX.md`. H2 amendment: 4 pre-existing version carriers aligned `2.3.0 → 2.3.1` (`README.md`, `docker-compose.prod.yml` ×2, `.agents/project_manifest.yaml`). Re-review **PASA**: type-check/lint/format:check/build/test all 0 (23/23 suites, 173/173 tests) + clean adversarial battery. H3 confirmed: 3 commits (`142a4e2`, `d5ecaa6`, `fceaa73`) merged locally into `develop` via `git flow feature finish` (`af4ab8f`, sin push). Next: DAM-466 opened on `feature/update-dependencies-and-security`.
   - Evidence: index-mcp stale (`2026-12-09`, `search_code` 0/0) → local `search_files`/`read_file` fallback; `sharp 0.35.6` has no `ico` output (PNG-in-ICO writer verified by `magick identify`); host toolchain `pnpm exec node -v` = v26.15.1, `pnpm 12.10.1`.
 
 - **2026-12-04: Docs cleanup sin pérdida (quick, ✅ `963f383`)**
