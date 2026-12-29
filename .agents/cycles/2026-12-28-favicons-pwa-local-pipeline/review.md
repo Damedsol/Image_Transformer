@@ -19,7 +19,7 @@ Letalidad de tests: el RED histórico (T1) demuestra que la suite falla cuando f
 
 ## Hallazgos (severidad, fichero, línea)
 
-- ~~**H-pre (bloqueante de `pnpm test`, preexistente en `develop@5a5fa90`)**: `backend/src/__tests__/versionConsistency.test.ts:98` reportaba 4 carriers desalineados con `package.json:4` (`2.3.1`): `README.md:4` (`2.3.0`), `docker-compose.prod.yml` ×2 (`2.3.0`), `.agents/project_manifest.yaml` (`2.3.0`). **Resuelto por orden humana (H2)**: los 4 carriers alineados a `2.3.1`; `pnpm test` 0, 23/23 ficheros y 173/173 tests.
+- ~~**H-pre (bloqueante de `pnpm test`, preexistente en `develop@5a5fa90`)**: `backend/src/__tests__/versionConsistency.test.ts:98` reportaba 4 carriers desalineados con `package.json:4` (`2.3.1`): `README.md:4` (`2.3.0`), `docker-compose.prod.yml` ×2 (`2.3.0`), `.agents/PROJECT.md` (`2.3.0`). **Resuelto por orden humana (H2)**: los 4 carriers alineados a `2.3.1`; `pnpm test` 0, 23/23 ficheros y 173/173 tests.
 
 ## Batería adversarial (H-n → comando + salida → fix esperado)
 
@@ -35,7 +35,7 @@ Sin H-n nuevos derivados del diff.
 
 ## Alcance
 
-Árbol (`git status --porcelain`): `scripts/imagePipeline.js`, `scripts/imagePipeline.d.ts`, `src/__tests__/utils/imagePipeline.test.ts`, `docs/IMAGE_PIPELINE.md`, `docs/INDEX.md`, `.agents/context/history.md`, `.agents/cycles/2026-12-28-favicons-pwa-local-pipeline/`, más la enmienda H-pre autorizada: `README.md`, `docker-compose.prod.yml`, `.agents/project_manifest.yaml` (4 carriers `2.3.0 → 2.3.1`). `git diff --stat` sobre trackeados: 5 ficheros / 11 inserciones / 4 borrados; el resto son ficheros nuevos sin trackear. Desviaciones documentadas de `plan.md`: extensión `.test.ts` (impuesta por `vite.config.ts`) + `.d.ts`, y nombre `IMAGE_PIPELINE.md` (impuesto por `lint-filenames`).
+Árbol (`git status --porcelain`): `scripts/imagePipeline.js`, `scripts/imagePipeline.d.ts`, `src/__tests__/utils/imagePipeline.test.ts`, `docs/IMAGE_PIPELINE.md`, `docs/INDEX.md`, `.agents/HISTORY.md`, `.agents/cycles/2026-12-28-favicons-pwa-local-pipeline/`, más la enmienda H-pre autorizada: `README.md`, `docker-compose.prod.yml`, `.agents/PROJECT.md` (4 carriers `2.3.0 → 2.3.1`). `git diff --stat` sobre trackeados: 5 ficheros / 11 inserciones / 4 borrados; el resto son ficheros nuevos sin trackear. Desviaciones documentadas de `plan.md`: extensión `.test.ts` (impuesta por `vite.config.ts`) + `.d.ts`, y nombre `IMAGE_PIPELINE.md` (impuesto por `lint-filenames`).
 
 ## Veredicto: PASA (re-review tras H-pre)
 

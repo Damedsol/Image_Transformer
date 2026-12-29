@@ -6,8 +6,8 @@ Adopt the canonical zero-dependency `.githooks/` chain with mandatory secret/dep
 
 ## Files
 
-- Create: `.githooks/setup.sh`, `.githooks/pre-commit`, `.githooks/pre-push`, `.githooks/commit-msg`, `.agents/docs/adr/0008-native-hooks-migration.md`, `backend/src/__tests__/hooksConfig.test.ts`.
-- Modify: `package.json` (`prepare`, remove `husky`/`lint-staged`), `pnpm-workspace.yaml` (remove catalog entries), `pnpm-lock.yaml`, `.ls-lint.json` (ignore `.githooks`), `AGENTS.md`, `README.md`, `.agents/docs/specs/dev-environment.md`, `.agents/context/history.md`.
+- Create: `.githooks/setup.sh`, `.githooks/pre-commit`, `.githooks/pre-push`, `.githooks/commit-msg`, `.agents/adr/ADR-008-native-hooks-migration.md`, `backend/src/__tests__/hooksConfig.test.ts`.
+- Modify: `package.json` (`prepare`, remove `husky`/`lint-staged`), `pnpm-workspace.yaml` (remove catalog entries), `pnpm-lock.yaml`, `.ls-lint.json` (ignore `.githooks`), `AGENTS.md`, `README.md`, `docs/dev-environment.md`, `.agents/HISTORY.md`.
 - Delete: `.husky/` files and `.lintstagedrc`.
 
 ## Sequence (TDD)

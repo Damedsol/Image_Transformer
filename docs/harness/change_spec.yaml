@@ -1,17 +1,17 @@
 # change_spec.yaml — machine-readable contract for /build and /reviewer.
 # Equivalent to openspec/changes/<change>/proposal.md (+ requirements).
 # Cycle: 2026-09-17 advisory triage + within-major dependency refresh.
-# Source plan: .agents/docs/plan_2026-09-17_dependency-refresh-and-advisory-closure.md
-# Source analysis: .agents/docs/analysis_2026-09-17_security-advisory-triage.md
+# Source plan: docs/harness/plan_2026-09-17_dependency-refresh-and-advisory-closure.md
+# Source analysis: docs/harness/analysis_2026-09-17_security-advisory-triage.md
 
 change:
   id: "2026-09-17-dependency-refresh-and-advisory-closure"
   title: "Advisory triage and within-major dependency refresh"
   status: archived        # draft | active | archived
   archived_at: "2026-09-17"
-  merged_into: ".agents/docs/specs/security-hardening.md §D (R16..R21)"
-  closed_by: ".agents/docs/review_2026-09-17_dependency-refresh-dependabot-repass.md (reviewer ✅ APROBADO tras 1 rechazo por ID-01)"
-  policy: ".agents/docs/adr/0005-dependency-advisory-policy.md"
+  merged_into: "docs/security-hardening.md §D (R16..R21)"
+  closed_by: "docs/harness/review_2026-09-17_dependency-refresh-dependabot-repass.md (reviewer ✅ APROBADO tras 1 rechazo por ID-01)"
+  policy: ".agents/adr/ADR-005-dependency-advisory-policy.md"
   mode: SDD
   store: ".agents/"
   budget:
@@ -44,11 +44,11 @@ requirements:
   R1:
     statement: "The authoritative advisory inventory is captured as evidence (pnpm audit full + prod; Dependabot export)."
     status: partial
-    evidence: ".agents/docs/evidence/audit_full_2026-09-17.json, audit_prod_2026-09-17.json (0 advisories, exit 0); Dependabot export BLOCKED (no gh CLI, private repo)"
+    evidence: "docs/harness/evidence/audit_full_2026-09-17.json, audit_prod_2026-09-17.json (0 advisories, exit 0); Dependabot export BLOCKED (no gh CLI, private repo)"
   R2:
     statement: "Stale Dependabot PRs/refs are reconciled against the locked tree with a close-list."
     status: done
-    evidence: ".agents/docs/evidence/advisory_triage_2026-09-17.md §T1.1 (11/11 refs classified, none to merge)"
+    evidence: "docs/harness/evidence/advisory_triage_2026-09-17.md §T1.1 (11/11 refs classified, none to merge)"
   R3:
     statement: "Any live advisory is remediated via override floor / exact bump, then audit = 0."
     status: no_op

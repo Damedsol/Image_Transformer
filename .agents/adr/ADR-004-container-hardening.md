@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-09-10
 - **Deciders:** User + pipeline (audit → build → reviewer ✅ → scribe)
-- **Related:** `.agents/docs/specs/security-hardening.md` §C (R15)
+- **Related:** `docs/security-hardening.md` §C (R15)
 
 ## Context
 

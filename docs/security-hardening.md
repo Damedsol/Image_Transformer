@@ -1,7 +1,7 @@
 # Spec: Security Hardening Continuation (ses_fbb1 leftovers)
 
 > Consolidates the SPEC deltas from
-> `.agents/docs/plan_2026-08-28_security-session-continuation.md`.
+> `docs/harness/plan_2026-08-28_security-session-continuation.md`.
 > All requirements completed [✓] 2026-08-28 · Reviewer ✅ APROBADO.
 
 ## A. Hardened CSP (`backend/src/middlewares/securityMiddleware.ts`)
@@ -69,9 +69,9 @@ non-Error throws, stale timers, colliding names, invalid hops) · side
 
 ## D. 2026-09-17 advisory triage + supply-chain automation
 
-> Merged from `.agents/specs/change_spec.yaml` (now `status: archived`).
+> Merged from `docs/harness/change_spec.yaml` (now `status: archived`).
 > Cycle-local requirement IDs `R1..R12` of
-> `.agents/docs/plan_2026-09-17_dependency-refresh-and-advisory-closure.md`
+> `docs/harness/plan_2026-09-17_dependency-refresh-and-advisory-closure.md`
 > map onto `R16..R21` below. Reviewer ✅ APROBADO
 > (`review_2026-09-17_dependency-refresh-dependabot-repass.md`, tras 1 rechazo
 > por ID-01). Diff: 5 files + 2 new · 481 code/config lines (WARNING declarado).

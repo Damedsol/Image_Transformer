@@ -36,7 +36,7 @@
 
 ## Alcance
 
-`git status --porcelain`: `pnpm-workspace.yaml`, `backend/package.json`, `backend/src/__tests__/dependencyConfig.test.ts`, `pnpm-lock.yaml`, `Dockerfile`, `backend/Dockerfile`, `.agents/context/history.md` y `.agents/cycles/2026-12-28-dependency-security-update/` (scope, plan, review, evidence/). Sin `catalog:` inlineado, sin `ignore` en Dependabot, sin majors, sin push ni commit. `git diff --stat` acompañado de `git status` para incluir ficheros nuevos del ciclo.
+`git status --porcelain`: `pnpm-workspace.yaml`, `backend/package.json`, `backend/src/__tests__/dependencyConfig.test.ts`, `pnpm-lock.yaml`, `Dockerfile`, `backend/Dockerfile`, `.agents/HISTORY.md` y `.agents/cycles/2026-12-28-dependency-security-update/` (scope, plan, review, evidence/). Sin `catalog:` inlineado, sin `ignore` en Dependabot, sin majors, sin push ni commit. `git diff --stat` acompañado de `git status` para incluir ficheros nuevos del ciclo.
 
 ## Veredicto: PASA (Lote A + Lote B)
 

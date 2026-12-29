@@ -41,7 +41,7 @@ The production environment is structured to align with professional, secure, and
    - **Backend**: Max memory `512M` (Express/Sharp image processor).
 3. **Log Rotation**: Disk safety is guaranteed by imposing strict log rotations (`max-size: "10m"`, `max-file: "3"`).
 4. **Proxy Network Integration**: Services are integrated into an external network (`proxy-net`) dynamically named through environment variables. This allows the application to attach directly to existing reverse proxies (e.g., Nginx Proxy Manager) without hardcoded references.
-5. **Non-Root Runtimes**: no production process runs as root — the backend runs as `USER node` and the frontend runs the `nginx-unprivileged` image (USER `nginx`). All `FROM` lines are digest-pinned for reproducible base layers (see [ADR-0004](../.agents/docs/adr/0004-container-hardening.md)).
+5. **Non-Root Runtimes**: no production process runs as root — the backend runs as `USER node` and the frontend runs the `nginx-unprivileged` image (USER `nginx`). All `FROM` lines are digest-pinned for reproducible base layers (see [ADR-0004](../.agents/adr/ADR-004-container-hardening.md)).
 
 ### Production Ports (read this before deploying)
 

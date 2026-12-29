@@ -1,7 +1,7 @@
 {
 	"name": "imagetransformer",
 	"private": true,
-	"version": "2.3.1",
+	"version": "2.4.0",
 	"license": "CC-BY-4.0",
 	"type": "module",
 	"packageManager": "pnpm@12.31.0",

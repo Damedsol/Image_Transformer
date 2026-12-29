@@ -3,8 +3,8 @@
 - **Status:** Accepted
 - **Date:** 2026-09-17
 - **Deciders:** User + pipeline (build → reviewer ✅ → scribe)
-- **Related:** `.agents/docs/specs/dev-environment.md` §A (D1–D3) ·
-  `.agents/docs/review_2026-09-17_dev-port-fallback.md` ·
+- **Related:** `docs/dev-environment.md` §A (D1–D3) ·
+  `docs/harness/review_2026-09-17_dev-port-fallback.md` ·
   `backend/src/utils/corsOrigins.ts` · `backend/src/index.ts` · `vite.config.ts` ·
   memory `architecture/dev-origin-allowlist`, `config/concurrently-arg-forwarding`
 

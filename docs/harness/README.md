@@ -1,4 +1,4 @@
-# `.agents/specs/` — change specs (OpenSpec-equivalent)
+# `docs/harness/` — change specs (OpenSpec-equivalent)
 
 This directory holds the **machine-readable contract** that `/build` implements
 and `/reviewer` verifies, one file per cycle.
@@ -6,19 +6,19 @@ and `/reviewer` verifies, one file per cycle.
 ## Flow
 
 ```
-/plan   → writes `.agents/specs/change_spec.yaml` (status: draft → active)
+/plan   → writes `docs/harness/change_spec.yaml` (status: draft → active)
           with the requirement list R1..Rn, scenarios (happy/edge/side) and
           verifiable acceptance criteria
 /build  → implements only what the spec enumerates; nothing without an R-ID
 /review → verifies each R against evidence; gaps become ID-XX findings
 /scribe → MERGES the deltas into the living spec under
-          `.agents/docs/specs/`, then flips this file to `status: archived`
+          `docs/`, then flips this file to `status: archived`
 ```
 
 Equivalence with OpenSpec: `change_spec.yaml` ≈
 `openspec/changes/[change]/proposal.md`, and the merge step ≈
 `openspec/changes/[x] → openspec/specs/`. This repository keeps specs as
-Markdown under `.agents/docs/specs/` (`license-attribution.md`,
+Markdown under `docs/` (`license-attribution.md`,
 `security-hardening.md`) and uses this YAML file only for the *active* change.
 
 ## Rules

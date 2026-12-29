@@ -20,7 +20,7 @@ describe("license & attribution consistency", () => {
 			"README.md",
 			"docs/README.md",
 			"index.html",
-			".agents/project_manifest.yaml",
+			".agents/PROJECT.md",
 		];
 		for (const file of files) {
 			const content = read(file);

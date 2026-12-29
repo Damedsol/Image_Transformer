@@ -12,6 +12,12 @@ This index provides a comprehensive map of all available technical documentation
 | **Docker Orchestration** | Setup guidelines, deployment commands, environment configurations, and individual Compose files. | [docs/DOCKER.md](DOCKER.md) | ✅ Complete |
 | **Logging Subsystem** | Conditional logging logic, performance optimization strategy, and environment configuration. | [docs/LOGGING.md](LOGGING.md) | ✅ Complete |
 | **Local Image Pipeline** | CLI compat for favicons, PWA icons, optimization and format conversion. | [docs/IMAGE_PIPELINE.md](IMAGE_PIPELINE.md) | ✅ Complete |
+| **Release Notes** | Version history and changes for the 2.4.0 release. | [docs/RELEASE_NOTES.md](RELEASE_NOTES.md) | ✅ Complete |
+| **Release Versioning** | Version carriers, consistency guard and git-flow tagging procedure. | [docs/release-versioning.md](release-versioning.md) | ✅ Complete |
+| **Dev Environment Contracts** | Dev CORS allowlist, Vite port binding and native hooks contract. | [docs/dev-environment.md](dev-environment.md) | ✅ Complete |
+| **Security Hardening** | Security remediation slices and dependency advisory policy. | [docs/security-hardening.md](security-hardening.md) | ✅ Complete |
+| **License & Attribution** | CC BY 4.0, OFL fonts and third-party notices. | [docs/license-attribution.md](license-attribution.md) | ✅ Complete |
+| **Harness Specs** | OpenSpec-equivalent flow and change spec template. | [docs/harness/README.md](harness/README.md) | ✅ Complete |
 
 ---
 
