@@ -2,7 +2,7 @@
 
 > Living spec for the **dev-time** contracts of imageTransformer: which origins the
 > API trusts while developing, which port the dev server owns, and how HMR finds
-> it. Mirrors the OpenSpec-equivalent flow documented in `.agents/specs/README.md`.
+> it. Mirrors the OpenSpec-equivalent flow documented in `docs/harness/README.md`.
 
 ## A. 2026-09-17 dev port fallback — CORS allowlist + Vite binding
 
@@ -10,7 +10,7 @@
 > `/plan`; a user-reported dev bug fixed inline, AGENTS.md §4.1), so the cycle-local
 > requirements `R1..R3` were declared in the test docblocks instead and map onto
 > `D1..D3` below. Reviewer ✅ APROBADO
-> (`.agents/docs/review_2026-09-17_dev-port-fallback.md`, 11 KEEP / 0 REMOVE).
+> (`docs/harness/review_2026-09-17_dev-port-fallback.md`, 11 KEEP / 0 REMOVE).
 > Diff: 5 code/config files, 385 lines (inside the 400 SLO). Policy: ADR-0006.
 
 - [✓] **D1. Development CORS accepts any loopback port.** `getCorsOrigins()`

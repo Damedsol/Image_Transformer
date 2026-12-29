@@ -1,8 +1,8 @@
 # Spec: Release Versioning
 
 > Living spec for how a release version is declared, kept in sync and published.
-> Mirrors the OpenSpec-equivalent flow documented in `.agents/specs/README.md`
-> (the repo has no `domain.yaml`; the Markdown specs under `.agents/docs/specs/`
+> Mirrors the OpenSpec-equivalent flow documented in `docs/harness/README.md`
+> (the repo has no `domain.yaml`; the Markdown specs under `docs/`
 > play that role, together with the code guards they point at).
 
 ## A. 2026-09-17 release 2.1.0 — version carriers + consistency guard
@@ -11,7 +11,7 @@
 > the carriers are code/config, outside that gate's write scope). No
 > `change_spec.yaml` existed; the cycle-local requirement is `R1` in the test
 > docblock and maps onto `V1` below. Reviewer ✅ APROBADO
-> (`.agents/docs/review_2026-09-17_release-2.1.0.md`, 4 KEEP / 0 REMOVE).
+> (`docs/harness/review_2026-09-17_release-2.1.0.md`, 4 KEEP / 0 REMOVE).
 > The tagging and completion half of this section was corrected on 2026-09-17
 > after finishing the release — see "Tagging and completion".
 
@@ -32,7 +32,7 @@
 | Backend manifest | `backend/package.json` → `version` |
 | Docs badge | `README.md` → `badge/version-X.Y.Z-blue.svg` |
 | Container defaults (×2) | `docker-compose.prod.yml` → `image: ${BACKEND_IMAGE:-image-transformer-backend:X.Y.Z}` and the frontend equivalent |
-| Harness manifest | `.agents/project_manifest.yaml` → `version` |
+| Harness manifest | `.agents/PROJECT.md` → `version` |
 
 **Not carriers, and why:** `docker-compose.yml` (dev) builds from Dockerfiles and
 declares no `image:` tag; `docker/nginx.conf` only mentions service names;
@@ -78,7 +78,7 @@ local, gitignored audit workspace.
 
 1. Move (`package.json` first, as the source of truth) + `backend/package.json` +
    the README badge + both compose tags.
-2. Sync `.agents/project_manifest.yaml` and add the `history.md` entry.
+2. Sync `.agents/PROJECT.md` and add the `history.md` entry.
 3. `pnpm test` (the guard proves the sync) and `biome format` (check-only) for the
    JSON/MD carriers.
 4. Commit `chore: bump version X.Y.Z`; **no lockfile change**.
@@ -98,9 +98,9 @@ back-merge in `develop`, and `git diff main develop -- <carriers>` empty.
 Open (not acceptance-blocking): **OBS-01** the guard's `CARRIERS` list is
 hardcoded — a new carrier must be added there (this inventory is the checklist
 that makes the omission visible) · **OBS-02** the guard reads
-`.agents/project_manifest.yaml`, so it would fail with `ENOENT` in a code-only
+`.agents/PROJECT.md`, so it would fail with `ENOENT` in a code-only
 checkout (the directory is versioned and production images never run the suite) ·
-**superseded claim:** §6 of `.agents/docs/review_2026-09-17_release-2.1.0.md`
+**superseded claim:** §6 of `docs/harness/review_2026-09-17_release-2.1.0.md`
 states that the repository "has no tags" — that was wrong (the tag history above)
 and is superseded by this section; the review artifact itself stays frozen as
 evidence of that cycle.

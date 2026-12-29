@@ -7,9 +7,10 @@
 ## Change History
 
 - **2026-12-29: Release 2.4.0 (minor, tagged V2.4.0)**
-  - `git flow release start 2.4.0` from `develop`; all 6 version carriers moved `2.3.1 → 2.4.0` (`package.json`, `backend/package.json`, `README.md` badge, `docker-compose.prod.yml` ×2, `.agents/project_manifest.yaml`); `docs/RELEASE_NOTES.md` added and linked in `docs/INDEX.md`; history compressed.
+  - `git flow release start 2.4.0` from `develop`; all 6 version carriers moved `2.3.1 → 2.4.0` (`package.json`, `backend/package.json`, `README.md` badge, `docker-compose.prod.yml` ×2, `.agents/PROJECT.md`); `docs/RELEASE_NOTES.md` added and linked in `docs/INDEX.md`; history compressed.
   - Guards: `pnpm test` proves carrier sync (24/24 suites, 180/180 tests); `pnpm qa`, `format:check`, `pnpm install --frozen-lockfile`, `pnpm build`, `pnpm audit --prod`, `gitleaks detect` all exit 0.
   - Release prep fixed the tracked mode of `.githooks/*` to `100755` (`core.fileMode=false` had left them `100644`, which broke executable-bit guard on fresh checkouts).
+  - Canonical `.agents/` migration: retired `context/`, `checkpoint.yml`, `project_manifest.yaml`, `.state/`, `docs/`, `specs/`; created `PROJECT.md` (version + license carrier) and `HISTORY.md`; moved `ADR-001..008` to `.agents/adr/`, living specs to `docs/`, harness specs to `docs/harness/`, cycle evidence to `docs/evidence/`; updated `versionConsistency` and `license-consistency` guards to `.agents/PROJECT.md`, all repo references, `AGENTS.md` and `docs/INDEX.md`; shortened local `code-quality` skill description. Legacy paths declared in `PROJECT.md` `## LEGACY_FROZEN`.
 
 - **2026-12-29: Native `.githooks` migration (deep, H1 approved, gates green)**
   - Branch `feature/native-hooks-migration` from `develop`; Linear task updated to hooks-only after explicit user correction (no GitHub CI/CD, no Renovate). Cycle `.agents/cycles/2026-12-29-native-hooks-ci-gates/`.

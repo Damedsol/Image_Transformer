@@ -3,9 +3,9 @@
 - **Status:** Accepted
 - **Date:** 2026-09-17
 - **Deciders:** User + pipeline (plan → build → reviewer ❌→ build → reviewer ✅ → scribe)
-- **Related:** `.agents/docs/specs/security-hardening.md` §D (R16–R21) ·
-  `.agents/docs/evidence/advisory_triage_2026-09-17.md` ·
-  `.agents/docs/review_2026-09-17_dependency-refresh-dependabot-repass.md`
+- **Related:** `docs/security-hardening.md` §D (R16–R21) ·
+  `docs/harness/evidence/advisory_triage_2026-09-17.md` ·
+  `docs/harness/review_2026-09-17_dependency-refresh-dependabot-repass.md`
 
 ## Context
 
@@ -51,7 +51,7 @@ floor silently defeated an exact pin (`zod` declared 4.6.2, resolved 4.4.3).
    `group-by: dependency-name`) plus docker for both digest-pinned Dockerfiles.
    Majors arrive as individual PRs and are handled in their own cycles.
 6. **Evidence is archived**, not narrated: `pnpm audit` JSONs and the triage
-   table live under `.agents/docs/evidence/`, and the invariants are guarded by
+   table live under `docs/harness/evidence/`, and the invariants are guarded by
    `backend/src/__tests__/dependencyConfig.test.ts`.
 
 ## Consequences

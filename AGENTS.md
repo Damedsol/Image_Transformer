@@ -115,15 +115,15 @@ Use `--no-verify` only when the user explicitly requests it.
 ## Agent governance & knowledge management
 
 - `AGENTS.md` (this file): canonical governance — technical standards, dev commands, tooling, safety gates.
-- `.agents/` (harness): `project_manifest.yaml` (workspace mapping), `checkpoint.yml` (pipeline state), `context/` (memory), `docs/` (ADR + specs), `skills/` (project-local).
-- **Mandatory reading:** `.agents/context/project.md` + `.agents/context/history.md` at the start of every session.
-- **Continuous update:** `.agents/context/history.md` after significant changes, critical error resolutions, or at end of session.
-- **Compression:** keep `history.md` under 200 lines — keep the last 3 records, consolidate older ones into a "Consolidated History" paragraph. `project.md` is stable and never compressed.
+- `.agents/` (canonical harness whitelist): `PROJECT.md` (stable identity, map, glossary, state), `HISTORY.md` (volatile cycle log), `cycles/<YYYY-MM-DD-tema>/` (`scope.md`, `analysis.md?`, `plan.md`, `review.md` — no subfolders), `adr/ADR-<NNN>-<slug>.md` (immutable), `skills/<nombre>/SKILL.md` (local procedures). Living specs and evidence live in `docs/` (`docs/release-versioning.md`, `docs/dev-environment.md`, `docs/security-hardening.md`, `docs/license-attribution.md`, `docs/harness/`, `docs/evidence/`).
+- **Mandatory reading:** `.agents/PROJECT.md` + `.agents/HISTORY.md` at the start of every session.
+- **Continuous update:** `.agents/HISTORY.md` after significant changes, critical error resolutions, or at end of session.
+- **Compression:** keep `HISTORY.md` under 200 lines — keep the last 3 records, consolidate older ones into a "Consolidated History" paragraph. `PROJECT.md` is stable and never compressed.
 
 ## Safety gates
 
 - Never run interactive prompts (`nano`, `vim`, etc.) or destructive commands (`rm -rf`) without confirmation.
 - Never leave conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`) in files.
 - Changing `.env`, adding dependencies (`pnpm add`), or running DB migrations requires explicit user confirmation.
-- 3 consecutive failures on any automated task → abort, log to `.agents/context/error.log`, return control to user.
+- 3 consecutive failures on any automated task → abort, log to `.agents/HISTORY.md`, return control to user.
 - No auto-commit or auto-push. Present `git add` + `git commit` as a copy-paste block.

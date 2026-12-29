@@ -1,6 +1,6 @@
 ---
 name: code-quality
-description: Unified formatting and linting with Biome, Oxlint and lint-filenames for monorepos. Use when formatting code, linting, fixing file-naming conventions, or configuring pre-commit hooks.
+description: Unified Biome, Oxlint and lint-filenames rules.
 ---
 
 # Code Quality Skill: Unified Formatting & Linting (Biome, Oxlint, lint-filenames)

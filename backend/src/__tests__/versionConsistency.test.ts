@@ -3,7 +3,7 @@
  *
  * A release must move EVERY carrier of the version: the root `package.json`
  * (source of truth), `backend/package.json`, the README badge, the two default
- * image tags in `docker-compose.prod.yml` and `.agents/project_manifest.yaml`.
+ * image tags in `docker-compose.prod.yml` and `.agents/PROJECT.md`.
  * Nothing checked that before, so a half-applied bump (typically the harness
  * manifest left behind) could ship silently — the 2.0.0 release commit f128550
  * only worked because a human remembered all of them.
@@ -51,8 +51,8 @@ const CARRIERS: Carrier[] = [
 		pattern: /FRONTEND_IMAGE:-image-transformer-frontend:(\d+\.\d+\.\d+)\}/,
 	},
 	{
-		label: "harness manifest",
-		file: ".agents/project_manifest.yaml",
+		label: "harness project definition",
+		file: ".agents/PROJECT.md",
 		pattern: /^version:\s*"(\d+\.\d+\.\d+)"/m,
 	},
 ];
@@ -106,9 +106,9 @@ describe("R1 · release version is consistent across every carrier", () => {
 
 	it("detects exactly the left-behind carrier", () => {
 		const lookup = (carrier: Carrier): string | null =>
-			carrier.label === "harness manifest" ? "2.0.0" : "2.1.0";
+			carrier.label === "harness project definition" ? "2.0.0" : "2.1.0";
 		const mismatches = findVersionMismatches("2.1.0", CARRIERS, lookup);
 		expect(mismatches).toHaveLength(1);
-		expect(mismatches[0]).toContain(".agents/project_manifest.yaml");
+		expect(mismatches[0]).toContain(".agents/PROJECT.md");
 	});
 });

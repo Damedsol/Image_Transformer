@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-08-28
 - **Deciders:** User + pipeline (plan → build → reviewer ✅ → scribe)
-- **Related plan:** `.agents/docs/plan_2026-08-28_security-session-continuation.md`
+- **Related plan:** `docs/harness/plan_2026-08-28_security-session-continuation.md`
 
 ## Context
 

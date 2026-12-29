@@ -10,8 +10,9 @@ Released from `develop` via `git flow release finish` (annotated tag `V2.4.0`). 
   - `pre-commit`: fast staged-only Biome/Oxlint, re-adding formatted files to the index; optional `gitleaks protect --staged`.
   - `pre-push`: mandatory `gitleaks detect`, unified `pnpm qa` (type-check + lint + format:check + test), `pnpm audit --prod`, and SQLFluff/Squawk only on new/changed `*.sql` migrations.
   - `commit-msg`: `pnpm exec commitlint --edit <file>`.
-  - `.gitleaksignore` contains two exact fingerprints for historical `API_KEY_EXAMPLE` placeholders; see [ADR-0008](../.agents/docs/adr/0008-native-hooks-migration.md).
+  - `.gitleaksignore` contains two exact fingerprints for historical `API_KEY_EXAMPLE` placeholders; see [ADR-0008](../.agents/adr/ADR-008-native-hooks-migration.md).
 - **Security and dependency refresh**: zero advisories (`pnpm audit` full and `--prod`), mirror override floors kept aligned with exact pins, Docker base digests pinned per ADR-0004, Dependabot weekly updates.
+- **Canonical `.agents/` harness**: migrated from the legacy layout to `PROJECT.md`, `HISTORY.md`, `adr/ADR-001..008`, `cycles/<date-tema>/` (no subfolders) and `skills/code-quality/`; living specs and evidence moved to `docs/`; version and license guards now read `.agents/PROJECT.md`. Structure gate: 0 STRUCTURE errors / 0 SIZE warnings.
 - **GitHub CI/CD and Renovate**: intentionally not added in this release; all gates run through native local hooks.
 
 ## Verification
@@ -21,4 +22,4 @@ Released from `develop` via `git flow release finish` (annotated tag `V2.4.0`). 
 
 ## Version carriers (2.4.0)
 
-`package.json` (source of truth), `backend/package.json`, `README.md` badge, `docker-compose.prod.yml` (backend + frontend image defaults), `.agents/project_manifest.yaml`. Guarded by `backend/src/__tests__/versionConsistency.test.ts`.
+`package.json` (source of truth), `backend/package.json`, `README.md` badge, `docker-compose.prod.yml` (backend + frontend image defaults), `.agents/PROJECT.md`. Guarded by `backend/src/__tests__/versionConsistency.test.ts`.
