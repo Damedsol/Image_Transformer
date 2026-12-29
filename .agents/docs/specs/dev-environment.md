@@ -57,3 +57,13 @@ for `connectSrc`) — refactor to consume `normalizeOrigin` in a future cycle ·
 loopback and `5173:5173` cannot reach it (pre-existing, unverified in-container —
 see memory `config/concurrently-arg-forwarding`) · the dev-time
 `VITE_API_URL` fallback documented in `AGENTS.md` is unaffected by this section.
+
+## B. 2026-12-29 native hooks contract
+
+> Replaces the Husky + lint-staged chain; policy: ADR-0008. GitHub CI/CD is intentionally out of scope.
+
+- [✓] **D1. One setup command.** `sh .githooks/setup.sh` (also invoked by `prepare`) sets `core.hooksPath=.githooks`, marks hooks executable and exits 0 outside a git work tree so Docker `prepare` layers remain buildable.
+- [✓] **D2. Fast staged pre-commit.** `pre-commit` formats/lints staged files only via `biome format --write --no-errors-on-unmatched` and `oxlint --fix` and re-adds every touched file to the index; type-aware checks are intentionally deferred to pre-push.
+- [✓] **D3. Heavy mandatory pre-push.** `gitleaks` must be installed (`process.exit(1)` otherwise); `gitleaks detect`, unified `pnpm qa`, `pnpm audit --prod`, and SQLFluff/Squawk only on new/changed `*.sql` migrations from `SQL_DIFF_BASE` (default `origin/develop`).
+- [✓] **D4. Commit message gate preserved.** `commit-msg` delegates to `pnpm exec commitlint --edit <file>`.
+

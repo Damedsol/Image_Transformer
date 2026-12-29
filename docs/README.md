@@ -9,7 +9,7 @@
 - **Frontend**: TypeScript (v6.0+) + Vite (v8.4+) + Native Web Components
 - **Backend**: Node.js (v24.0.0+) + Express (v5.3.0) + Sharp (v0.35.6)
 - **Quality Control**: Oxlint (lightning-fast linting) + Biome (unified formatter) + lint-filenames (strict file/directory naming check)
-- **Git Hook Automation**: Husky + lint-staged + commitlint
+- **Git Hook Automation**: Native `.githooks` + commitlint
 - **Containers**: Docker + Docker Compose with individual environment-specific configurations
 - **Logging**: Conditional, zero-overhead high-performance system (using Pino)
 
@@ -72,7 +72,7 @@ docker compose -f docker-compose.prod.yml up -d --build
 ### 📊 **Performance & Quality**
 - Lightning-fast asynchronous queue processing.
 - Automatic background cleanup of temporary uploads/results: per-request deletion on success/error, a startup sweep for files orphaned by crashes/restarts, and a periodic sweep for files older than `TEMP_FILE_MAX_AGE_MS` (default 30 min) — see [README → Temp File Lifecycle](../README.md).
-- Code quality secured via Biome formatters, Oxlint linters, and Husky hooks.
+- Code quality secured via Biome formatters, Oxlint linters, and native `.githooks` hooks.
 - Conditional logging causing zero overhead in production.
 
 ---
@@ -104,7 +104,7 @@ docker compose -f docker-compose.prod.yml up -d --build
 ```
 imageTransformer/
 ├── .agents/                 # Agent harness (manifest, checkpoint, context, docs, skills)
-├── .husky/                  # Automated Git hooks
+├── .githooks/               # Native git hooks (setup.sh, pre-commit, pre-push, commit-msg)
 ├── backend/                 # Backend Workspace (pnpm workspace)
 │   ├── src/                 # API controllers, routers, and processing layers
 │   │   ├── controllers/     # Route endpoints controllers

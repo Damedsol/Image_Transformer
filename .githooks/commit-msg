@@ -1,0 +1,14 @@
+#!/usr/bin/env node
+// Conventional Commits via commitlint (already in devDependencies).
+import { execFileSync } from 'node:child_process';
+
+const messageFile = process.argv[2];
+if (!messageFile) {
+  console.error('commit-msg: missing message file');
+  process.exit(1);
+}
+try {
+  execFileSync('pnpm', ['exec', 'commitlint', '--edit', messageFile], { stdio: 'inherit' });
+} catch (error) {
+  process.exit(error.status ?? 1);
+}

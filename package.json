@@ -25,8 +25,7 @@
 		"test:watch": "vitest",
 		"test:ui": "vitest --ui",
 		"preview": "vite preview",
-		"prepare": "husky",
-		"lint-staged": "lint-staged"
+		"prepare": "sh .githooks/setup.sh"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "catalog:",
@@ -35,9 +34,7 @@
 		"@vitest/ui": "^4.1.12",
 		"concurrently": "catalog:",
 		"globals": "catalog:",
-		"husky": "catalog:",
 		"jsdom": "^29.1.1",
-		"lint-staged": "catalog:",
 		"oxlint": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:",

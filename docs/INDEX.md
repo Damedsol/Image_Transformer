@@ -33,7 +33,7 @@ This index provides a comprehensive map of all available technical documentation
 - **Fast Linting:** **Oxlint** replaces legacy ESLint, carrying out static analysis in milliseconds.
 - **Code Formatter:** Unified workspace **Biome** ruleset providing immediate file formatting replacing Prettier.
 - **File Structure:** **lint-filenames** rules checking naming casing (directories in kebab-case, components in PascalCase, code in camelCase).
-- **Quality Gates:** Automates Husky pre-commit triggers using lint-staged (running Oxlint and Biome on staged changes).
+- **Quality Gates:** Native `.githooks` (setup.sh, pre-commit, pre-push, commit-msg) run Biome/Oxlint on staged changes, commitlint on commit messages, and mandatory gitleaks + `pnpm qa` + `pnpm audit --prod` on push.
 
 ---
 

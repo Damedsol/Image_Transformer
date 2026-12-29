@@ -122,7 +122,7 @@ Uploaded images and generated ZIPs live under `backend/temp/` (`uploads/` + `out
 ```
 imageTransformer/
 ├── .agents/              # Agent harness (manifest, checkpoint, context, docs, skills)
-├── .husky/               # Git lifecycle hooks
+├── .githooks/            # Native git hooks (setup.sh, pre-commit, pre-push, commit-msg)
 ├── backend/              # Node.js API Service (pnpm workspace package)
 │   ├── src/              # Express controllers, routes, and processing logic
 │   ├── temp/             # Temporary folder for active transformations

@@ -65,16 +65,19 @@ All commands are centralized in the root `package.json`. Frontend (Vite :5173) a
 
 - **Biome** (`biome.json`): **formatter only** (linter is `"enabled": false`). Tabs, width 2, double quotes, trailing commas, LF. Organize imports on save.
 - **Oxlint** (`.oxlintrc.json`): **correctness errors only** — no style rules. Two env-specific configs exist: root (browser) and `backend/` (node).
-- **lint-filenames** (`.ls-lint.json`): validates file/dir names via `scripts/lint-filenames.mjs` (zero-dep Node replacement for the unmaintained `@ls-lint/ls-lint`). Ignores `.husky/`, `.git/`, `node_modules/`, `dist/`, `build/`, `.agents/`, `assets/`, `src/__tests__/`.
+- **lint-filenames** (`.ls-lint.json`): validates file/dir names via `scripts/lint-filenames.mjs` (zero-dep Node replacement for the unmaintained `@ls-lint/ls-lint`). Ignores `.githooks/`, `.husky/`, `.git/`, `node_modules/`, `dist/`, `build/`, `.agents/`, `assets/`, `src/__tests__/`.
 - **`eslint.config.js`** and **`.prettierrc`** are empty stubs — **do not add configuration to them**. They exist only to suppress tool warnings from IDE extensions. All lint and format config lives in `biome.json` + `.oxlintrc.json`.
 - **commitlint** validates Conventional Commits via the `commit-msg` hook. No non-standard commit types.
 
-## Pre-commit hook (execution order matters)
+## Native hooks (execution order matters)
 
-1. `tsc --noEmit` (type-check from root `tsconfig.json` — covers `src/` only)
-2. `lint-staged` → `oxlint --fix` + `biome format --write --no-errors-on-unmatched`
+Run `sh .githooks/setup.sh` once after cloning (`prepare` also runs it unless `--ignore-scripts`); it sets `core.hooksPath=.githooks` and exits cleanly outside a git tree.
 
-If type-check fails, the entire commit is blocked. Use `--no-verify` only when the user explicitly requests it.
+1. `pre-commit` (fast, staged only): `biome format --write --no-errors-on-unmatched` + `oxlint --fix`, re-adding every touched file to the index; `gitleaks protect --staged` if installed.
+2. `pre-push` (heavy, mandatory): `gitleaks` required (fails if absent), `gitleaks detect` (full history; `.gitleaksignore` holds only two exact historical placeholder fingerprints), unified `pnpm qa` (type-check + lint + format:check + test), `pnpm audit --prod`, and SQLFluff/Squawk only on new/changed SQL migrations from `SQL_DIFF_BASE` (default `origin/develop`).
+3. `commit-msg`: `pnpm exec commitlint --edit <file>` validates Conventional Commits.
+
+Use `--no-verify` only when the user explicitly requests it.
 
 ## Testing
 
@@ -107,7 +110,7 @@ If type-check fails, the entire commit is blocked. Use `--no-verify` only when t
 - Two compose files: `docker-compose.yml` (dev) and `docker-compose.prod.yml`.
 - **Build context is root (`.`) for BOTH services** — because they need `pnpm-workspace.yaml` and catalogs. The Dockerfiles are at `Dockerfile` (frontend) and `backend/Dockerfile`.
 - Dev uses `:delegated` volume mounts for hot-reload. Prod uses nginx-alpine for frontend and zero-exposed ports (internal Docker network only).
-- All `pnpm install` in Dockerfiles use `--ignore-scripts` to skip husky `prepare` in the container.
+- All `pnpm install` in Dockerfiles use `--ignore-scripts` so `prepare` skips hook setup in the container (which has no `.git`).
 
 ## Agent governance & knowledge management
 

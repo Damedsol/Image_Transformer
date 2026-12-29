@@ -1,0 +1,45 @@
+#!/usr/bin/env node
+// Heavy gates: mandatory secrets, unified JS/TS typecheck + qa, prod audit,
+// and SQL checks scoped strictly to new/changed migrations on the diff.
+import { execFileSync } from 'node:child_process';
+
+const sh = (cmd, args = []) => execFileSync(cmd, args, { stdio: 'inherit' });
+const has = (cmd) => {
+  try {
+    execFileSync('which', [cmd], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+if (!has('gitleaks')) {
+  console.error('gitleaks is mandatory: install it before pushing');
+  process.exit(1);
+}
+sh('gitleaks', ['detect', '--source', '.', '--redact']);
+
+// Single unified JS/TS gate: fast/staged-only in pre-commit, full qa here.
+sh('pnpm', ['exec', 'node', '-v']);
+sh('pnpm', ['qa']);
+sh('pnpm', ['audit', '--prod']);
+
+// SQLFluff on new migrations + Squawk on the diff; never reformat applied migrations.
+const baseRef = process.env.SQL_DIFF_BASE || 'origin/develop';
+let sqlFiles = [];
+try {
+  const diff = execFileSync('git', ['diff', '--name-only', '--diff-filter=ACM', baseRef, 'HEAD', '--', '*.sql'], { encoding: 'utf8' });
+  sqlFiles = diff.trim().split('\n').filter(Boolean);
+} catch {
+  sqlFiles = [];
+}
+if (!sqlFiles.length) {
+  console.log('SQL gate: no migration changes on the diff, skipping');
+} else {
+  if (!has('sqlfluff') || !has('squawk')) {
+    console.error('sqlfluff and squawk are required when SQL migrations change');
+    process.exit(1);
+  }
+  sh('sqlfluff', ['lint', ...sqlFiles]);
+  sh('squawk', sqlFiles);
+}
