@@ -23,7 +23,7 @@
 
 ### 🚀 Quick Start
 
-Ensure you have **Node.js >=24.0.0** and **pnpm >=11.0.0** installed.
+Ensure you have **Node.js 24.24.0 LTS** and **pnpm 12.31.0** installed (Volta pins; `engines`: `>=24.0.0` and `>=12.31.0`).
 
 #### Development (Local workspace)
 

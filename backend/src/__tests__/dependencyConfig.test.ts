@@ -250,3 +250,37 @@ describe("R9 · dependabot.yml structure", () => {
 		expect(npmEntry?.groupedTypes).not.toContain("major");
 	});
 });
+
+describe("Volta toolchain pin", () => {
+	const expectedVolta = { node: "24.24.0", pnpm: "12.31.0" };
+	const expectedEngines = { node: ">=24.0.0", pnpm: ">=12.31.0" };
+	const manifests = ["package.json", "backend/package.json"] as const;
+
+	it("declares the same Volta, packageManager and engines in every workspace manifest", () => {
+		for (const manifest of manifests) {
+			const pkg = JSON.parse(read(manifest)) as {
+				volta?: Record<string, string>;
+				packageManager?: string;
+				engines?: Record<string, string>;
+			};
+			expect(pkg.volta, manifest).toEqual(expectedVolta);
+			expect(pkg.packageManager, manifest).toBe("pnpm@12.31.0");
+			expect(pkg.engines, manifest).toMatchObject(expectedEngines);
+		}
+	});
+
+	it("detects a missing pnpm pin so the guard is not vacuous", () => {
+		const pkg = JSON.parse(read("package.json")) as {
+			volta: Record<string, string>;
+		};
+		const { pnpm: _pnpm, ...withoutPnpm } = pkg.volta;
+		expect(withoutPnpm).not.toEqual(expectedVolta);
+	});
+
+	it("keeps lockfile packageManagerDependencies aligned with packageManager", () => {
+		const lock = read("pnpm-lock.yaml");
+		expect(lock).toContain("packageManagerDependencies:");
+		expect(lock).toMatch(/specifier: 12\.31\.0/);
+		expect(lock).toMatch(/version: 12\.31\.0/);
+	});
+});

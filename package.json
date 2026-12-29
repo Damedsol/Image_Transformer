@@ -4,6 +4,7 @@
 	"version": "2.3.1",
 	"license": "CC-BY-4.0",
 	"type": "module",
+	"packageManager": "pnpm@12.31.0",
 	"scripts": {
 		"dev": "concurrently -k -n frontend,backend -c cyan,green \"pnpm dev:frontend\" \"pnpm dev:backend\"",
 		"dev:frontend": "vite",
@@ -44,6 +45,10 @@
 	},
 	"engines": {
 		"node": ">=24.0.0",
-		"pnpm": ">=11.0.0"
+		"pnpm": ">=12.31.0"
+	},
+	"volta": {
+		"node": "24.24.0",
+		"pnpm": "12.31.0"
 	}
 }

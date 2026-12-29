@@ -32,8 +32,8 @@ Follow these steps to deploy your local development environment quickly:
 ### Prerequisites
 
 Ensure you have installed:
-- **Node.js** (v24.0.0 or higher)
-- **pnpm** (v11.0.0 or higher)
+- **Node.js** 24.24.0 LTS pinned via Volta (`engines`: >=24.0.0)
+- **pnpm** 12.31.0 pinned via Volta / `packageManager` (`engines`: >=12.31.0)
 - **Docker & Docker Compose** (Optional, for containerized environments)
 
 ### Deployment Steps

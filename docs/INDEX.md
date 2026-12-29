@@ -117,4 +117,4 @@ docker compose down --volumes --remove-orphans
    - Pre-commit hook blocks casing errors via `lint-filenames`. Review filenames to make sure directories use kebab-case and components use PascalCase.
 
 3. **Node/pnpm Compatibility Errors:**
-   - Verify that your local execution engines comply with Node.js `>=24.0.0` and pnpm `>=11.0.0` declared inside the root `package.json` engines definitions.
+   - Verify that your local execution engines comply with the Volta pins (Node.js `24.24.0` LTS, pnpm `12.31.0`) and the root `package.json` engines (`node >=24.0.0`, `pnpm >=12.31.0`).

@@ -1,6 +1,6 @@
 # AGENTS.md — imageTransformer
 
-pnpm monorepo. Frontend: Vanilla Web Components + Vite + TypeScript. Backend: Express 5 + Sharp. Node >=24.0.0, pnpm >=11.0.0.
+pnpm monorepo. Frontend: Vanilla Web Components + Vite + TypeScript. Backend: Express 5 + Sharp. Node 24.24.0 LTS / pnpm 12.31.0 pinned via Volta (`engines`: node >=24.0.0, pnpm >=12.31.0).
 
 ## Profile
 
