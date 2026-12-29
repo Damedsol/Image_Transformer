@@ -1,7 +1,7 @@
 # ImageTransformer 🖼️
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Version](https://img.shields.io/badge/version-2.3.0-blue.svg)](https://github.com/Damedsol/Image_Transformer)
+[![Version](https://img.shields.io/badge/version-2.4.0-blue.svg)](https://github.com/Damedsol/Image_Transformer)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8.4-646CFF?logo=vite)](https://vitejs.dev/)
 [![Sharp](https://img.shields.io/badge/Sharp-0.35.6-green?logo=sharp)](https://sharp.pixelplumbing.com/)
@@ -32,8 +32,8 @@ Follow these steps to deploy your local development environment quickly:
 ### Prerequisites
 
 Ensure you have installed:
-- **Node.js** (v24.0.0 or higher)
-- **pnpm** (v11.0.0 or higher)
+- **Node.js** 24.24.0 LTS pinned via Volta (`engines`: >=24.0.0)
+- **pnpm** 12.31.0 pinned via Volta / `packageManager` (`engines`: >=12.31.0)
 - **Docker & Docker Compose** (Optional, for containerized environments)
 
 ### Deployment Steps
@@ -122,7 +122,7 @@ Uploaded images and generated ZIPs live under `backend/temp/` (`uploads/` + `out
 ```
 imageTransformer/
 ├── .agents/              # Agent harness (manifest, checkpoint, context, docs, skills)
-├── .husky/               # Git lifecycle hooks
+├── .githooks/            # Native git hooks (setup.sh, pre-commit, pre-push, commit-msg)
 ├── backend/              # Node.js API Service (pnpm workspace package)
 │   ├── src/              # Express controllers, routes, and processing logic
 │   ├── temp/             # Temporary folder for active transformations

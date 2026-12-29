@@ -1,6 +1,6 @@
 # AGENTS.md — imageTransformer
 
-pnpm monorepo. Frontend: Vanilla Web Components + Vite + TypeScript. Backend: Express 5 + Sharp. Node >=24.0.0, pnpm >=11.0.0.
+pnpm monorepo. Frontend: Vanilla Web Components + Vite + TypeScript. Backend: Express 5 + Sharp. Node 24.24.0 LTS / pnpm 12.31.0 pinned via Volta (`engines`: node >=24.0.0, pnpm >=12.31.0).
 
 ## Profile
 
@@ -65,16 +65,19 @@ All commands are centralized in the root `package.json`. Frontend (Vite :5173) a
 
 - **Biome** (`biome.json`): **formatter only** (linter is `"enabled": false`). Tabs, width 2, double quotes, trailing commas, LF. Organize imports on save.
 - **Oxlint** (`.oxlintrc.json`): **correctness errors only** — no style rules. Two env-specific configs exist: root (browser) and `backend/` (node).
-- **lint-filenames** (`.ls-lint.json`): validates file/dir names via `scripts/lint-filenames.mjs` (zero-dep Node replacement for the unmaintained `@ls-lint/ls-lint`). Ignores `.husky/`, `.git/`, `node_modules/`, `dist/`, `build/`, `.agents/`, `assets/`, `src/__tests__/`.
+- **lint-filenames** (`.ls-lint.json`): validates file/dir names via `scripts/lint-filenames.mjs` (zero-dep Node replacement for the unmaintained `@ls-lint/ls-lint`). Ignores `.githooks/`, `.husky/`, `.git/`, `node_modules/`, `dist/`, `build/`, `.agents/`, `assets/`, `src/__tests__/`.
 - **`eslint.config.js`** and **`.prettierrc`** are empty stubs — **do not add configuration to them**. They exist only to suppress tool warnings from IDE extensions. All lint and format config lives in `biome.json` + `.oxlintrc.json`.
 - **commitlint** validates Conventional Commits via the `commit-msg` hook. No non-standard commit types.
 
-## Pre-commit hook (execution order matters)
+## Native hooks (execution order matters)
 
-1. `tsc --noEmit` (type-check from root `tsconfig.json` — covers `src/` only)
-2. `lint-staged` → `oxlint --fix` + `biome format --write --no-errors-on-unmatched`
+Run `sh .githooks/setup.sh` once after cloning (`prepare` also runs it unless `--ignore-scripts`); it sets `core.hooksPath=.githooks` and exits cleanly outside a git tree.
 
-If type-check fails, the entire commit is blocked. Use `--no-verify` only when the user explicitly requests it.
+1. `pre-commit` (fast, staged only): `biome format --write --no-errors-on-unmatched` + `oxlint --fix`, re-adding every touched file to the index; `gitleaks protect --staged` if installed.
+2. `pre-push` (heavy, mandatory): `gitleaks` required (fails if absent), `gitleaks detect` (full history; `.gitleaksignore` holds only two exact historical placeholder fingerprints), unified `pnpm qa` (type-check + lint + format:check + test), `pnpm audit --prod`, and SQLFluff/Squawk only on new/changed SQL migrations from `SQL_DIFF_BASE` (default `origin/develop`).
+3. `commit-msg`: `pnpm exec commitlint --edit <file>` validates Conventional Commits.
+
+Use `--no-verify` only when the user explicitly requests it.
 
 ## Testing
 
@@ -107,20 +110,20 @@ If type-check fails, the entire commit is blocked. Use `--no-verify` only when t
 - Two compose files: `docker-compose.yml` (dev) and `docker-compose.prod.yml`.
 - **Build context is root (`.`) for BOTH services** — because they need `pnpm-workspace.yaml` and catalogs. The Dockerfiles are at `Dockerfile` (frontend) and `backend/Dockerfile`.
 - Dev uses `:delegated` volume mounts for hot-reload. Prod uses nginx-alpine for frontend and zero-exposed ports (internal Docker network only).
-- All `pnpm install` in Dockerfiles use `--ignore-scripts` to skip husky `prepare` in the container.
+- All `pnpm install` in Dockerfiles use `--ignore-scripts` so `prepare` skips hook setup in the container (which has no `.git`).
 
 ## Agent governance & knowledge management
 
 - `AGENTS.md` (this file): canonical governance — technical standards, dev commands, tooling, safety gates.
-- `.agents/` (harness): `project_manifest.yaml` (workspace mapping), `checkpoint.yml` (pipeline state), `context/` (memory), `docs/` (ADR + specs), `skills/` (project-local).
-- **Mandatory reading:** `.agents/context/project.md` + `.agents/context/history.md` at the start of every session.
-- **Continuous update:** `.agents/context/history.md` after significant changes, critical error resolutions, or at end of session.
-- **Compression:** keep `history.md` under 200 lines — keep the last 3 records, consolidate older ones into a "Consolidated History" paragraph. `project.md` is stable and never compressed.
+- `.agents/` (canonical harness whitelist): `PROJECT.md` (stable identity, map, glossary, state), `HISTORY.md` (volatile cycle log), `cycles/<YYYY-MM-DD-tema>/` (`scope.md`, `analysis.md?`, `plan.md`, `review.md` — no subfolders), `adr/ADR-<NNN>-<slug>.md` (immutable), `skills/<nombre>/SKILL.md` (local procedures). Living specs and evidence live in `docs/` (`docs/release-versioning.md`, `docs/dev-environment.md`, `docs/security-hardening.md`, `docs/license-attribution.md`, `docs/harness/`, `docs/evidence/`).
+- **Mandatory reading:** `.agents/PROJECT.md` + `.agents/HISTORY.md` at the start of every session.
+- **Continuous update:** `.agents/HISTORY.md` after significant changes, critical error resolutions, or at end of session.
+- **Compression:** keep `HISTORY.md` under 200 lines — keep the last 3 records, consolidate older ones into a "Consolidated History" paragraph. `PROJECT.md` is stable and never compressed.
 
 ## Safety gates
 
 - Never run interactive prompts (`nano`, `vim`, etc.) or destructive commands (`rm -rf`) without confirmation.
 - Never leave conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`) in files.
 - Changing `.env`, adding dependencies (`pnpm add`), or running DB migrations requires explicit user confirmation.
-- 3 consecutive failures on any automated task → abort, log to `.agents/context/error.log`, return control to user.
+- 3 consecutive failures on any automated task → abort, log to `.agents/HISTORY.md`, return control to user.
 - No auto-commit or auto-push. Present `git add` + `git commit` as a copy-paste block.

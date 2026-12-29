@@ -1,0 +1,4 @@
+# Historical placeholder values in deleted backend/.env.production (API_KEY_EXAMPLE).
+# Scoped to exact commit:file:rule fingerprints; do not add blanket allowlists.
+a4759a315014bc376867c99d3e79da481933aeb8:backend/.env.production:generic-api-key:12
+94c5e438e44ec4b85452babd4e02f812fbe4bc26:backend/.env.production:generic-api-key:12

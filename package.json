@@ -1,9 +1,10 @@
 {
 	"name": "imagetransformer",
 	"private": true,
-	"version": "2.3.1",
+	"version": "2.4.0",
 	"license": "CC-BY-4.0",
 	"type": "module",
+	"packageManager": "pnpm@12.31.0",
 	"scripts": {
 		"dev": "concurrently -k -n frontend,backend -c cyan,green \"pnpm dev:frontend\" \"pnpm dev:backend\"",
 		"dev:frontend": "vite",
@@ -24,8 +25,7 @@
 		"test:watch": "vitest",
 		"test:ui": "vitest --ui",
 		"preview": "vite preview",
-		"prepare": "husky",
-		"lint-staged": "lint-staged"
+		"prepare": "sh .githooks/setup.sh"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "catalog:",
@@ -34,9 +34,7 @@
 		"@vitest/ui": "^4.1.12",
 		"concurrently": "catalog:",
 		"globals": "catalog:",
-		"husky": "catalog:",
 		"jsdom": "^29.1.1",
-		"lint-staged": "catalog:",
 		"oxlint": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:",
@@ -44,6 +42,10 @@
 	},
 	"engines": {
 		"node": ">=24.0.0",
-		"pnpm": ">=11.0.0"
+		"pnpm": ">=12.31.0"
+	},
+	"volta": {
+		"node": "24.24.0",
+		"pnpm": "12.31.0"
 	}
 }

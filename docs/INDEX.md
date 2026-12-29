@@ -11,6 +11,13 @@ This index provides a comprehensive map of all available technical documentation
 | **General Overview** | High-level system descriptions, tech stack details, and project features. | [docs/README.md](README.md) | ✅ Complete |
 | **Docker Orchestration** | Setup guidelines, deployment commands, environment configurations, and individual Compose files. | [docs/DOCKER.md](DOCKER.md) | ✅ Complete |
 | **Logging Subsystem** | Conditional logging logic, performance optimization strategy, and environment configuration. | [docs/LOGGING.md](LOGGING.md) | ✅ Complete |
+| **Local Image Pipeline** | CLI compat for favicons, PWA icons, optimization and format conversion. | [docs/IMAGE_PIPELINE.md](IMAGE_PIPELINE.md) | ✅ Complete |
+| **Release Notes** | Version history and changes for the 2.4.0 release. | [docs/RELEASE_NOTES.md](RELEASE_NOTES.md) | ✅ Complete |
+| **Release Versioning** | Version carriers, consistency guard and git-flow tagging procedure. | [docs/release-versioning.md](release-versioning.md) | ✅ Complete |
+| **Dev Environment Contracts** | Dev CORS allowlist, Vite port binding and native hooks contract. | [docs/dev-environment.md](dev-environment.md) | ✅ Complete |
+| **Security Hardening** | Security remediation slices and dependency advisory policy. | [docs/security-hardening.md](security-hardening.md) | ✅ Complete |
+| **License & Attribution** | CC BY 4.0, OFL fonts and third-party notices. | [docs/license-attribution.md](license-attribution.md) | ✅ Complete |
+| **Harness Specs** | OpenSpec-equivalent flow and change spec template. | [docs/harness/README.md](harness/README.md) | ✅ Complete |
 
 ---
 
@@ -32,7 +39,7 @@ This index provides a comprehensive map of all available technical documentation
 - **Fast Linting:** **Oxlint** replaces legacy ESLint, carrying out static analysis in milliseconds.
 - **Code Formatter:** Unified workspace **Biome** ruleset providing immediate file formatting replacing Prettier.
 - **File Structure:** **lint-filenames** rules checking naming casing (directories in kebab-case, components in PascalCase, code in camelCase).
-- **Quality Gates:** Automates Husky pre-commit triggers using lint-staged (running Oxlint and Biome on staged changes).
+- **Quality Gates:** Native `.githooks` (setup.sh, pre-commit, pre-push, commit-msg) run Biome/Oxlint on staged changes, commitlint on commit messages, and mandatory gitleaks + `pnpm qa` + `pnpm audit --prod` on push.
 
 ---
 
@@ -116,4 +123,4 @@ docker compose down --volumes --remove-orphans
    - Pre-commit hook blocks casing errors via `lint-filenames`. Review filenames to make sure directories use kebab-case and components use PascalCase.
 
 3. **Node/pnpm Compatibility Errors:**
-   - Verify that your local execution engines comply with Node.js `>=24.0.0` and pnpm `>=11.0.0` declared inside the root `package.json` engines definitions.
+   - Verify that your local execution engines comply with the Volta pins (Node.js `24.24.0` LTS, pnpm `12.31.0`) and the root `package.json` engines (`node >=24.0.0`, `pnpm >=12.31.0`).

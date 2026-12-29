@@ -1,0 +1,43 @@
+#!/usr/bin/env node
+// Fast staged-only gate: format + lint without type-aware checks (<5s).
+// Re-adds every file touched by a formatter to the git index.
+import { execFileSync } from 'node:child_process';
+
+const sh = (cmd, args = []) => execFileSync(cmd, args, { stdio: 'inherit' });
+const has = (cmd) => {
+  try {
+    execFileSync('which', [cmd], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+const staged = execFileSync('git', ['diff', '--cached', '--name-only', '--diff-filter=ACM'], { encoding: 'utf8' })
+  .trim().split('\n').filter(Boolean);
+const isJs = (f) => /\.(ts|tsx|js|jsx|mjs|cjs)$/.test(f);
+const isFormatted = (f) => isJs(f) || /\.(css|json|html|md)$/.test(f);
+
+const formatted = staged.filter(isFormatted);
+if (formatted.length) {
+  try {
+    sh('pnpm', ['exec', 'biome', 'format', '--write', '--no-errors-on-unmatched', ...formatted]);
+    for (const f of formatted) sh('git', ['add', '--', f]);
+  } catch (error) {
+    process.exit(error.status ?? 1);
+  }
+}
+
+const jsFiles = staged.filter(isJs);
+if (jsFiles.length) {
+  try {
+    sh('pnpm', ['exec', 'oxlint', '--fix', ...jsFiles]);
+    for (const f of jsFiles) sh('git', ['add', '--', f]);
+  } catch (error) {
+    process.exit(error.status ?? 1);
+  }
+}
+
+// Optional fast secret check; gitleaks is a hard gate in pre-push.
+if (has('gitleaks')) sh('gitleaks', ['protect', '--staged', '--redact']);
+else console.warn('gitleaks not installed locally: mandatory gate runs in pre-push');
