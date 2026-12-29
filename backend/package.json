@@ -1,6 +1,6 @@
 {
 	"name": "image-transformer-backend",
-	"version": "2.3.1",
+	"version": "2.4.0",
 	"license": "CC-BY-4.0",
 	"description": "Backend para convertir im\u00e1genes usando Sharp",
 	"main": "dist/index.js",
