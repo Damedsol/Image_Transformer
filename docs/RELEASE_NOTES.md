@@ -2,9 +2,10 @@
 
 Released from `develop` via `git flow release finish` (annotated tag `V2.4.0`). No application API or image-processing behavior changed; this minor release consolidates the toolchain, security and developer-workflow work accumulated since `V2.3.1`.
 
+> **Post-2.4.0 change (2026-12-30):** the local image pipeline CLI has been removed from `develop` as unnecessary for a web application. Image conversion remains available through the backend API (`/api/convert`).
+
 ## Highlights
 
-- **Local image pipeline** (`scripts/imagePipeline.js`): favicons, PWA icons, optimization and format conversion commands (`to-favicon`, `make-pwa-icons`, `optimize`, `webp-all`, `towebp`, `tojpeg`, `topng`), documented in [IMAGE_PIPELINE.md](IMAGE_PIPELINE.md).
 - **Toolchain pinned via Volta**: Node `24.24.0` LTS and pnpm `12.31.0`, with `packageManager: pnpm@12.31.0` and `engines` (`node >=24.0.0`, `pnpm >=12.31.0`) identical in both workspace manifests; lockfile includes `packageManagerDependencies` for `pnpm install --frozen-lockfile`. Guard tests prevent pin drift.
 - **Native git hooks** (`.githooks/`): Husky and lint-staged retired; `sh .githooks/setup.sh` (also `prepare`) activates `core.hooksPath=.githooks`. Hook files are tracked with executable mode `100755` (the guard enforces it; `core.fileMode=false` on some checkouts requires `git update-index --chmod=+x`).
   - `pre-commit`: fast staged-only Biome/Oxlint, re-adding formatted files to the index; optional `gitleaks protect --staged`.
