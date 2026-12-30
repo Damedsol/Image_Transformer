@@ -3,7 +3,7 @@
 version: "2.4.0"
 license: CC BY 4.0
 index_project: "projects-github-imagetransformer"
-root_path: "/projects/Github/imageTransformer"
+root_path: "."
 
 ## Identity
 
@@ -35,10 +35,11 @@ Root `AGENTS.md` is the canonical governance file. Living specs and evidence liv
 
 ## State
 
-No open Linear issues in project `Image Transformer`; release `2.4.0` tagged `V2.4.0` from `develop` (no push). Pre-existing informational observations: OBS-01 `securityMiddleware.ts` duplicates `normalizeOrigin` origin parsing; OBS-02 `docker-compose.yml` `--host 0.0.0.0` swallowed by `concurrently`; O-1 host Volta 2.0.2 shim rejects pnpm 12.x (measure gates with pinned binaries in PATH).
+Release `2.4.0` tagged `V2.4.0` from `develop` (tag local, no push); no open tasks at release prep. Pre-existing informational observations: OBS-01 `securityMiddleware.ts` duplicates `normalizeOrigin` origin parsing; OBS-02 `docker-compose.yml` `--host 0.0.0.0` swallowed by `concurrently`; O-1 host Volta 2.0.2 shim rejects pnpm 12.x (measure gates with pinned binaries in PATH).
 
 ## Constraints
 
+- Public repository: never commit secrets, credentials, private host paths or internal tracker identifiers under `.agents/`.
 - No auto-commit/push without explicit confirmation; Conventional Commits in English.
 - Security gates: `gitleaks` mandatory in pre-push, `pnpm audit --prod`, scoped `.gitleaksignore` fingerprints only.
 - Never `pnpm up -r` (breaks `catalog:` and exact pins); catalog is the single source of shared versions.

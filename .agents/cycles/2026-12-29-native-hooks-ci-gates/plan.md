@@ -1,5 +1,7 @@
 # Plan — Native hooks migration (H1 approved, narrowed by user)
 
+> Historical approval: APROBADO (H1 already recorded in `.agents/HISTORY.md`; marker restored for the structure gate on 2026-12-30).
+
 ## Intention
 
 Adopt the canonical zero-dependency `.githooks/` chain with mandatory secret/dependency gates and unified typecheck; retire Husky/lint-staged. **No GitHub CI/CD, workflows or Renovate** per explicit user correction.

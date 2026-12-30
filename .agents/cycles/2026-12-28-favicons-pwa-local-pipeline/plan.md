@@ -1,6 +1,7 @@
 # Plan — 2026-12-28 favicons/PWA local pipeline
 
 > Compactado por lane-scribe 2026-12-29 (decisions and SHAs in `.agents/HISTORY.md`; full original in git history).
+> Historical approval: APROBADO (H1 already recorded in `.agents/HISTORY.md`; marker restored for the structure gate on 2026-12-30).
 
 ## Intention
 Ship a zero-new-dependency local Node CLI replicating the 7 zshrc image commands with predictable input validation and output.

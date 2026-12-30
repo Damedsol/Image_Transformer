@@ -1,6 +1,7 @@
 # Plan — 2026-12-28 dependency and security update
 
 > Compactado por lane-scribe 2026-12-29 (decisions and SHAs in `.agents/HISTORY.md`; full original in git history).
+> Historical approval: APROBADO (H1 already recorded in `.agents/HISTORY.md`; marker restored for the structure gate on 2026-12-30).
 
 ## Intention
 Close 4 live advisories (1 prod via `archiver`) and sustain zero advisories with quarantined within-major refresh and verified Docker digests.

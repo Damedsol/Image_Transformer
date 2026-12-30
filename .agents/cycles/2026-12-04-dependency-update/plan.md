@@ -1,6 +1,7 @@
 # Plan — 2026-12-04 dependency update
 
 > Compactado por lane-scribe 2026-12-29 (decisions and SHAs in `.agents/HISTORY.md`; full original in git history).
+> Historical approval: APROBADO (H1 already recorded in `.agents/HISTORY.md`; marker restored for the structure gate on 2026-12-30).
 
 ## Intention
 Restore zero advisories within `minimumReleaseAge: 2880` and `resolutionMode: lowest-direct`, keeping `catalog:` and exact pins intact.
